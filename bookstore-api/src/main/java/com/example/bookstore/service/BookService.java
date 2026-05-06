@@ -48,4 +48,13 @@ public class BookService {
     public List<Book> getBooksByAuthor(String author) {
         return bookRepository.findByAuthor(author);
     }
+
+    // No @Transactional - a failure mid-list leaves partial data saved
+    public List<Book> bulkCreate(List<Book> books) {
+        List<Book> saved = new java.util.ArrayList<>();
+        for (Book book : books) {
+            saved.add(bookRepository.save(book));
+        }
+        return saved;
+    }
 }
